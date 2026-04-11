@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'models/user.dart';
 import 'routes/app_router.dart';
 import 'services/auth_service.dart';
 
@@ -20,6 +21,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final initialRoute = !isLoggedIn
+        ? AppRouter.login
+        : AuthService().currentUser?.role == UserRole.paciente
+        ? AppRouter.welcome
+        : AppRouter.home;
+
     return MaterialApp(
       title: 'MediCitas RD',
       debugShowCheckedModeBanner: false,
@@ -44,7 +51,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      initialRoute: isLoggedIn ? AppRouter.welcome : AppRouter.login,
+      initialRoute: initialRoute,
       onGenerateRoute: AppRouter.generateRoute,
     );
   }

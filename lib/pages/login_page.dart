@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../models/user.dart';
 import '../services/auth_service.dart';
 import '../routes/app_router.dart';
 
@@ -38,13 +39,13 @@ class _LoginPageState extends State<LoginPage> {
 
       if (success) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('¡Bienvenido!'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          AppRouter.goToWelcome(context);
+          final user = authService.currentUser;
+          if (user?.role == UserRole.paciente) {
+            _showWelcomeBanner();
+            AppRouter.goToWelcome(context);
+          } else {
+            AppRouter.goToHome(context);
+          }
         }
       } else {
         if (mounted) {
@@ -77,6 +78,41 @@ class _LoginPageState extends State<LoginPage> {
   void _fillDemoCredentials(String email, String password) {
     _emailController.text = email;
     _passwordController.text = password;
+  }
+
+  void _showWelcomeBanner() {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.clearMaterialBanners();
+    messenger.showMaterialBanner(
+      MaterialBanner(
+        backgroundColor: Colors.green[600],
+        leading: const Icon(Icons.check_circle_outline, color: Colors.white),
+        content: Text(
+          '¡Bienvenido!',
+          style: GoogleFonts.poppins(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: messenger.hideCurrentMaterialBanner,
+            child: Text(
+              'OK',
+              style: GoogleFonts.poppins(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    Future.delayed(const Duration(seconds: 2), () {
+      messenger.hideCurrentMaterialBanner();
+    });
   }
 
   @override

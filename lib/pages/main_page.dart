@@ -7,6 +7,7 @@ import 'profile_page.dart';
 import 'doctor_earnings_page.dart';
 import 'doctor_patients_page.dart';
 import 'admin_pages.dart';
+import 'shared_design_pages.dart';
 import '../services/auth_service.dart';
 import '../models/user.dart';
 
@@ -32,7 +33,8 @@ class _MainPageState extends State<MainPage> {
     final role = user?.role ?? UserRole.paciente;
     final isPatient = role == UserRole.paciente;
     final isDoctor = role == UserRole.medico;
-    final isAdmin = role == UserRole.admin || role == UserRole.secretario;
+    final isSecretary = role == UserRole.secretario;
+    final isAdmin = role == UserRole.admin;
 
     final List<Widget> pages = isPatient
         ? [
@@ -46,6 +48,14 @@ class _MainPageState extends State<MainPage> {
             const DoctorHomePage(),
             const DoctorPatientsPage(),
             const DoctorEarningsPage(),
+            const ProfilePage(),
+          ]
+        : isSecretary
+        ? [
+            const SecretaryDashboardPage(),
+            const SecretaryDoctorWorkspacePage(),
+            const SecretaryPaymentsPage(),
+            const SecretaryMessagesPage(),
             const ProfilePage(),
           ]
         : [
@@ -94,6 +104,34 @@ class _MainPageState extends State<MainPage> {
               icon: Icon(Icons.payments_outlined),
               activeIcon: Icon(Icons.payments),
               label: 'Ingresos',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_outline),
+              activeIcon: Icon(Icons.person),
+              label: 'Perfil',
+            ),
+          ]
+        : isSecretary
+        ? const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.support_agent_outlined),
+              activeIcon: Icon(Icons.support_agent),
+              label: 'Recepcion',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.medical_services_outlined),
+              activeIcon: Icon(Icons.medical_services),
+              label: 'Medico',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.point_of_sale_outlined),
+              activeIcon: Icon(Icons.point_of_sale),
+              label: 'Cobros',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.chat_bubble_outline),
+              activeIcon: Icon(Icons.chat_bubble),
+              label: 'Chats',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.person_outline),
@@ -165,7 +203,7 @@ class _MainPageState extends State<MainPage> {
                     currentIndex: _selectedIndex,
                     selectedItemColor: isPatient
                         ? Colors.blue[600]
-                        : isAdmin
+                        : isAdmin || isSecretary
                         ? Colors.blueGrey[800]
                         : Colors.indigo[600],
                     unselectedItemColor: Colors.grey[400],

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
 import 'appointment_detail_page.dart';
+import 'doctor_patients_page.dart';
 
 class DoctorHomePage extends StatelessWidget {
   const DoctorHomePage({super.key});
@@ -248,7 +249,17 @@ class DoctorHomePage extends StatelessWidget {
                       color: Colors.grey[800],
                     ),
                   ),
-                  TextButton(onPressed: () {}, child: const Text('Ver todo')),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DoctorScheduleCalendarPage(),
+                        ),
+                      );
+                    },
+                    child: const Text('Ver todo'),
+                  ),
                 ],
               ),
             ),

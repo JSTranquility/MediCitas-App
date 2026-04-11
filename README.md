@@ -4,6 +4,8 @@ Aplicacion movil de citas medicas desarrollada en Flutter, pensada para una clin
 
 El proyecto activo esta en `flutter_app/`.
 
+Para una explicacion funcional mas completa, revisa `DOCUMENTACION_APP.md`.
+
 ## Que hace la app
 
 La app simula el flujo principal de una plataforma de salud donde conviven:
@@ -59,6 +61,17 @@ Regla clave:
 - No se puede crear historial medico antes de que la cita este `COMPLETADA`.
 - La preconsulta solo recoge datos basicos.
 - El historial medico es un documento separado y posterior a la atencion.
+
+## Disenos demo agregados
+
+Estos modulos estan pensados como prototipo visual, sin backend real:
+
+- Panel de permisos con matriz por rol para pacientes, citas, medicos, reportes y facturacion
+- Auditoria visual de accesos y cambios sensibles por usuario interno
+- Facturacion simulada con facturas, metodos de pago, autorizaciones ARS, copagos y recibos
+- Recetas y referimientos con preview tipo PDF, logo, firma, codigo de verificacion y acciones visuales
+- Agenda con configuracion visual de horarios, duracion de consulta, buffers, cupos y dias libres
+- Reserva visual para paciente desde la tarjeta del medico, mostrando fechas, horas disponibles y modalidad
 
 ## Tecnologias
 

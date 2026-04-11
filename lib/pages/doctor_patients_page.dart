@@ -682,7 +682,129 @@ class DoctorScheduleCalendarPage extends StatelessWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
-        children: demoDoctorSchedule
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Colors.indigo[700]!, Colors.indigo[500]!],
+              ),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Disponibilidad del medico',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Configuracion visual de horarios, cupos, buffers y dias libres.',
+                  style: GoogleFonts.poppins(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    height: 1.45,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  children: const [
+                    Expanded(
+                      child: _ScheduleConfigStat(
+                        label: 'Duracion',
+                        value: '30 min',
+                        icon: Icons.timer_outlined,
+                      ),
+                    ),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: _ScheduleConfigStat(
+                        label: 'Cupos activos',
+                        value: '18',
+                        icon: Icons.event_available_outlined,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const _DoctorSectionCard(
+            title: 'Reglas de disponibilidad',
+            child: Column(
+              children: [
+                _AvailabilityRuleTile(
+                  title: 'Lunes a viernes',
+                  description: '08:00 AM - 12:00 PM y 02:00 PM - 05:00 PM',
+                  status: 'Activo',
+                  color: Colors.green,
+                ),
+                SizedBox(height: 12),
+                _AvailabilityRuleTile(
+                  title: 'Sabados',
+                  description: '09:00 AM - 01:00 PM, solo seguimiento',
+                  status: 'Limitado',
+                  color: Colors.orange,
+                ),
+                SizedBox(height: 12),
+                _AvailabilityRuleTile(
+                  title: 'Domingos y feriados',
+                  description: 'Agenda cerrada automaticamente',
+                  status: 'Bloqueado',
+                  color: Colors.red,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const _DoctorSectionCard(
+            title: 'Configuracion de cupos',
+            child: Column(
+              children: [
+                _ScheduleSettingRow(
+                  label: 'Duracion por consulta',
+                  value: '30 minutos',
+                ),
+                _ScheduleSettingRow(
+                  label: 'Buffer entre citas',
+                  value: '10 minutos',
+                ),
+                _ScheduleSettingRow(
+                  label: 'Cupos por bloque',
+                  value: '2 pacientes',
+                ),
+                _ScheduleSettingRow(
+                  label: 'Modalidades',
+                  value: 'Presencial y virtual',
+                  isLast: true,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const _DoctorSectionCard(
+            title: 'Dias libres y excepciones',
+            child: Column(
+              children: [
+                _BlockedDayTile(
+                  dateLabel: '17 Apr 2026',
+                  reason: 'Congreso medico',
+                ),
+                SizedBox(height: 12),
+                _BlockedDayTile(
+                  dateLabel: '21 Apr 2026',
+                  reason: 'Cierre de consultorio por mantenimiento',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          ...demoDoctorSchedule
             .map(
               (day) => Padding(
                 padding: const EdgeInsets.only(bottom: 16),
@@ -746,8 +868,206 @@ class DoctorScheduleCalendarPage extends StatelessWidget {
                   ),
                 ),
               ),
-            )
-            .toList(),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ScheduleConfigStat extends StatelessWidget {
+  const _ScheduleConfigStat({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: Colors.white),
+          const SizedBox(height: 10),
+          Text(
+            value,
+            style: GoogleFonts.poppins(
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(label, style: GoogleFonts.poppins(color: Colors.white70)),
+        ],
+      ),
+    );
+  }
+}
+
+class _AvailabilityRuleTile extends StatelessWidget {
+  const _AvailabilityRuleTile({
+    required this.title,
+    required this.description,
+    required this.status,
+    required this.color,
+  });
+
+  final String title;
+  final String description;
+  final String status;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.grey[50],
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: color.withValues(alpha: 0.14)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            backgroundColor: color.withValues(alpha: 0.12),
+            child: Icon(Icons.calendar_month_outlined, color: color),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  description,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          _DoctorStatusPill(label: status, color: color),
+        ],
+      ),
+    );
+  }
+}
+
+class _ScheduleSettingRow extends StatelessWidget {
+  const _ScheduleSettingRow({
+    required this.label,
+    required this.value,
+    this.isLast = false,
+  });
+
+  final String label;
+  final String value;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: Colors.indigo.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.tune_outlined,
+              color: Colors.indigo,
+              size: 18,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              label,
+              style: GoogleFonts.poppins(color: Colors.grey[600]),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            value,
+            textAlign: TextAlign.right,
+            style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BlockedDayTile extends StatelessWidget {
+  const _BlockedDayTile({required this.dateLabel, required this.reason});
+
+  final String dateLabel;
+  final String reason;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.red.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(Icons.event_busy_outlined, color: Colors.red),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  dateLabel,
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  reason,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    color: Colors.grey[700],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const _DoctorStatusPill(label: 'Bloqueado', color: Colors.red),
+        ],
       ),
     );
   }

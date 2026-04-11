@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../models/user.dart';
 import '../routes/app_router.dart';
+import '../services/auth_service.dart';
 
 class WelcomePage extends StatefulWidget {
   const WelcomePage({super.key});
@@ -34,6 +36,18 @@ class _WelcomePageState extends State<WelcomePage> {
       color: Colors.orange,
     ),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final user = AuthService().currentUser;
+      if (user != null && user.role != UserRole.paciente) {
+        AppRouter.goToHome(context);
+      }
+    });
+  }
 
   @override
   void dispose() {
